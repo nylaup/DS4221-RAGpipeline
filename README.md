@@ -80,46 +80,56 @@ Questions live in `data/eval_questions.jsonl` (ours) and `data/partner_questions
 
 Use `python -m recipe_rag find <term>` to find **every** recipe that should count as relevant. After editing either file, run `build --questions-only`.
 
-**Status: 4 proposal questions + 28 DRAFTS.** `scripts/draft_questions.py` generates the file. The drafts were written by an AI assistant as a starting point and carry `"author": "DRAFT"`. Our proposal promises human-written questions, so each team member should take about 7 drafts, review or rewrite them, check the labels, and put their own name in `author`. Edit `scripts/draft_questions.py` and re-run it, or edit the JSONL directly. `export-partner` warns if it would send a draft.
+**Status (Dec 3): 34 team questions loaded; partner questions pending.**
 
-How labels are made:
+- **Ours:** 30 questions written by team members (22 by Nyla, 8 by Wissal; wording in `data/questions.txt`) plus the 4 proposal examples. `scripts/team_questions.py` adds a type, an id and labels to each, and writes `data/eval_questions.jsonl`. To change a question or its labels, edit that script and re-run it: `uv run python scripts/team_questions.py && uv run python -m recipe_rag.build --questions-only`. The AI-written drafts are gone.
+- **Partner team:** not received yet. When it arrives, save it as `data/partner_questions.jsonl` (same format; `source_team` is set to `partner` on load), check that every `relevant_doc_ids` entry exists (the build stops if not), then run `build --questions-only` and `evaluate retrieval`. Results get a `team:partner` group automatically.
+- **Two questions have no exact match in the corpus** and carry a `label_note`: *wk-07* "Vegan Thanksgiving dinner recipes" (no Thanksgiving recipe is vegan) and *wk-08* "Moroccan chickpea stew" (none exists). They are labeled with the closest recipes for now. Their author should decide whether to keep them as "can't find it" tests, relabel them, or replace them.
 
-- **Lookup and procedure:** labeled by hand. Every variant of a recipe counts (e.g. Carrot Cake I and II).
-- **Ingredient:** the wiki category "Recipes using X". This is incomplete: *Plain_Kefir* is not in "Recipes using kefir". Add any missing recipes when you review.
-- **Constrained:** an SQL rule over the infobox category and the parsed time, stored in `label_rule`. The retrieval filter reads the same metadata, so the filtered precision on this type is optimistic by construction. Say so in the report.
+Mix: 12 procedure, 8 lookup, 8 constrained, 6 ingredient.
 
-## Results so far (Nov 19, 32 questions, drafts not yet reviewed)
+How labels are made (every rule is stored in `label_rule`):
 
-Full tables are in `results/`: `retrieval_summary.md`, `retrieval_per_question.csv`, `ann_sweep.md`, and `build_times.json`.
+- **Lookup and procedure:** a hand-checked list, or a title/text rule where the question covers a whole family (e.g. every chocolate cake, every chai that uses ginger). Every variant of a recipe counts.
+- **Ingredient:** the wiki category "Recipes using X", or an intersection of them ("eggs and rice"). These categories are incomplete: *Plain_Kefir* is not in "Recipes using kefir".
+- **Constrained:** an SQL rule over infobox metadata: category and parsed time, servings, wiki cuisine category, or a title/text match ("no-bake", "overnight"). The retrieval filter only reads **time and category**, so questions about servings, cuisine, or "no-bake" test similarity alone. Where the filter does apply, it reads the same metadata as the labels, so filtered precision is optimistic by construction. Say so in the report.
+- **Large label sets cap recall@10.** "Find me a recipe that serves 1" has 108 relevant recipes, so its recall@10 can be at most 0.09. Read recall alongside precision and MRR.
+
+## Results so far (Dec 3, 34 team questions, partner questions not yet in)
+
+Full tables, broken down by question type, are in `results/`: `retrieval_summary.md`, `retrieval_per_question.csv`, and `ann_sweep.md`.
 
 **Retrieval quality (doc level):**
 
-| config | recall@5 | recall@10 | MRR@10 |
-|---|---|---|---|
-| whole / 384d / brute | 0.704 | 0.781 | 0.922 |
-| **section / 384d / brute** | **0.709** | **0.804** | **0.984** |
-| section / 64d / brute | 0.671 | 0.758 | 0.857 |
-| whole / 64d / brute | 0.633 | 0.730 | 0.839 |
-| section / 384d / IVF probe 8 | 0.688 | 0.771 | 0.940 |
-| section / 64d / IVF probe 8 | 0.646 | 0.728 | 0.832 |
-| section / 384d / brute, **no filter** | 0.624 | 0.666 | 0.783 |
+| config | recall@5 | recall@10 | precision@5 | MRR@10 |
+|---|---|---|---|---|
+| whole / 384d / brute | **0.435** | 0.526 | **0.441** | 0.753 |
+| **section / 384d / brute** | 0.406 | **0.539** | 0.429 | **0.754** |
+| section / 64d / brute | 0.346 | 0.448 | 0.359 | 0.707 |
+| whole / 64d / brute | 0.387 | 0.461 | 0.371 | 0.650 |
+| section / 384d / IVF probe 8 | 0.344 | 0.448 | 0.353 | 0.689 |
+| section / 64d / IVF probe 8 | 0.317 | 0.421 | 0.329 | 0.676 |
+| section / 384d / brute, **no filter** | 0.389 | 0.505 | 0.371 | 0.695 |
 
-**IVF vs brute force (section chunks, 304 queries, chunk-level recall@10):**
+**By type, MRR@10 (whole vs section, 384d brute):** procedure 0.958 vs 0.788, lookup 0.762 vs 0.833, ingredient 0.792 vs 0.917, constrained 0.408 vs 0.500.
+
+**IVF vs brute force (section chunks, 384d, 334 queries, chunk-level recall@10):**
 
 | index | comparisons / query | ms / query | recall@10 |
 |---|---|---|---|
-| brute force | 13,985 | 1.12 | 1.000 |
-| IVF, 118 lists, probe 1 | 258 | 0.05 | 0.457 |
-| IVF, probe 4 | 672 | 0.15 | 0.733 |
-| IVF, probe 8 | 1,231 | 0.30 | 0.830 |
-| IVF, probe 16 | 2,322 | 0.61 | 0.904 |
-| IVF, probe 32 | 4,407 | 1.27 | 0.956 |
+| brute force | 13,985 | 1.14 | 1.000 |
+| IVF, 118 lists, probe 1 | 260 | 0.04 | 0.459 |
+| IVF, probe 4 | 677 | 0.14 | 0.731 |
+| IVF, probe 8 | 1,235 | 0.29 | 0.824 |
+| IVF, probe 16 | 2,329 | 0.60 | 0.899 |
+| IVF, probe 32 | 4,413 | 1.30 | 0.954 |
 
 **Observations to develop in the report:**
 
-- **Truncation:** 64% of whole-recipe chunks are longer than MiniLM's 256-token limit, so the model never sees their procedure. Section chunks fix this, and they win on MRR.
-- **Constrained questions need the metadata filter.** Without it, recall@10 on that type is 0.09; similarity alone cannot express "under 30 minutes".
-- **Coverage gap:** only 1,455 of 3,801 recipes list a time, so the filter can never return the rest.
-- **Sub-word confusion:** "What recipes use agar?" retrieves *Agidi* and *Agbalumo*, because MiniLM matches word pieces of rare words.
+- **Section vs whole is now a tie overall, and it depends on the question type.** On the earlier draft questions, section chunks clearly won. On the team's questions, the two are even (MRR@10 0.754 vs 0.753). Section chunks win on lookup, ingredient and constrained questions. Whole recipes win on procedure questions (0.958 vs 0.788). Our procedure questions often span a family of recipes ("what temperature for chocolate cake"), where the whole-recipe vector matches the dish better than any single section does.
+- **Truncation:** 64% of whole-recipe chunks are longer than MiniLM's 256-token limit, so the model never sees the end of the procedure. This is still why section chunks find the exact step on single-recipe questions (see the thumbprint-cookie demo).
+- **Constrained questions need the metadata filter.** With it, recall@10 on that type is 0.278 and precision@10 is 0.40. Without it, they are 0.131 and 0.15. Similarity alone cannot express "under 30 minutes".
+- **The filter's reach is narrow.** It reads only time and category, and only 1,455 of 3,801 recipes list a time. Team questions about servings, cuisine or "no-bake" fall outside it.
+- **Sub-word confusion (seen in testing):** "What recipes use agar?" retrieves *Agidi* and *Agbalumo*, because MiniLM matches word pieces of rare words.
 - **IVF speed:** at 14k vectors, one NumPy matrix product is already about 1 ms. IVF wins clearly on comparisons, but in wall-clock time only at probe ≤ 16. Its advantage grows with corpus size.
-- **Answer quality has not been measured yet.** It needs the course LLM endpoint: run `evaluate answers`.
+- **Answer quality has not been measured yet.** We never received the course endpoint, but generation works with a local Ollama model (`LLM_MODEL=llama3.2:3b`). Run `evaluate answers` with it.
