@@ -12,9 +12,9 @@ recorded in `label_rule` so anyone can re-check it:
     ("sql", "<WHERE clause>")              any condition over documents d and
                                            the whole-recipe chunk text w.text
 
-Questions with no exact match in the corpus carry a `label_note`; their
-authors should decide whether to keep them (as a "can't find it" test),
-relabel them, or replace them.
+Questions with no exact match in the corpus carry a `label_note` and are kept
+as "can't find it" tests: they are labeled with the closest recipes, and the
+right answer says the recipe is not in the cookbook.
 
     uv run python scripts/team_questions.py && uv run python -m recipe_rag.build --questions-only
 """
@@ -118,12 +118,14 @@ QUESTIONS = [
      ("sql", "d.title ILIKE '%fried rice%' AND d.doc_id NOT LIKE 'Arancini%'"), WISSAL, None),
     ("wk-07", "Vegan Thanksgiving dinner recipes.", "constrained",
      ("sql", "list_contains(d.categories, 'Thanksgiving recipes') AND list_contains(d.categories, 'Vegetarian recipes')"),
-     WISSAL, "NO EXACT MATCH: no Thanksgiving recipe in the corpus is vegan. Labeled with the vegetarian "
-             "Thanksgiving recipes (both pumpkin pies, which contain egg). Author to decide: keep, relabel or replace."),
+     WISSAL, "NO EXACT MATCH: no Thanksgiving recipe in the corpus is vegan. Kept as a 'can't find it' test "
+             "(decided Dec 6): the right answer says no vegan Thanksgiving recipe exists. Labeled with the "
+             "closest recipes, the vegetarian Thanksgiving ones (both pumpkin pies, which contain egg)."),
     ("wk-08", "What is a recipe for Moroccan chickpea stew?", "lookup",
      ["Chickpea_Stew", "Garbanzo_Bean_Stew", "Tagine"], WISSAL,
-     "NO EXACT MATCH: the corpus has no Moroccan chickpea stew. Labeled with the two chickpea stews and the "
-     "(meat) Moroccan tagine. Author to decide: keep, relabel or replace."),
+     "NO EXACT MATCH: the corpus has no Moroccan chickpea stew. Kept as a 'can't find it' test (decided Dec 6): "
+     "the right answer says the recipe is not in the cookbook. Labeled with the closest recipes, the two "
+     "chickpea stews and the (meat) Moroccan tagine."),
 ]
 
 WHOLE = ("documents d JOIN chunks w ON w.doc_id = d.doc_id AND w.chunk_config = 'whole'")

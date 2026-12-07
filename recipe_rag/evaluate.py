@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import random
 import statistics
 import time
@@ -159,9 +160,12 @@ def run_ann(con, n_queries: int = 300, configs=(("section", 384), ("section", 64
 # ------------------------------------------------------------ answers
 
 JUDGE = """You are grading a cooking assistant's answer. Score each criterion 0 or 1.
+The reference recipe ids name the recipe(s) that hold the right answer; use them only to judge
+correctness. The answer is not expected to mention or cite those ids.
 correct: the answer actually answers the question and agrees with the reference recipe(s).
+If the excerpts do not contain the answer, saying it could not be found counts as correct.
 faithful: every claim in the answer is supported by the excerpts (no invented steps or numbers).
-cited: the answer cites excerpt ids, and the cited excerpts support the claims next to them.
+cited: the answer cites excerpt numbers like [2], and the cited excerpts support the claims next to them.
 Reply with JSON only: {"correct": 0|1, "faithful": 0|1, "cited": 0|1, "reason": "<one sentence>"}"""
 
 
@@ -201,7 +205,8 @@ def run_answers(con, config="section", dim=384, kind="ivf", probe=8, k=5, spot=1
              **{c: round(statistics.fmean(x[c] for x in v), 3) for c in ("correct", "faithful", "cited")},
              "cites_relevant": round(statistics.fmean(x["cites_relevant"] for x in v), 3)}
             for g, v in summ.items()]
-    _write_md(RESULTS / "answers_summary.md", f"Answer quality ({config}/{dim}d/{kind}, LLM judge)", rows)
+    _write_md(RESULTS / "answers_summary.md", f"Answer quality ({config}/{dim}d/{kind}{f'(p={probe})' if kind == 'ivf' else ''}, "
+              f"model {os.environ.get('LLM_MODEL', '?')}, LLM judge)", rows)
     rng = random.Random(7)
     sample = rng.sample(out, min(spot, len(out)))
     _write_csv(RESULTS / "spot_check.csv",
@@ -236,6 +241,10 @@ def _write_md(path, title, rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=["retrieval", "ann", "answers", "all"])
+    ap.add_argument("--config", default="section", help="answers only: chunk config")
+    ap.add_argument("--dim", type=int, default=384, help="answers only: embedding dim")
+    ap.add_argument("--index", default="ivf", choices=["ivf", "brute"], help="answers only")
+    ap.add_argument("--probe", type=int, default=8, help="answers only: IVF probe")
     args = ap.parse_args()
     con = connect(read_only=True)
     if args.what in ("retrieval", "all"):
@@ -243,7 +252,7 @@ def main():
     if args.what in ("ann", "all"):
         run_ann(con)
     if args.what in ("answers", "all"):
-        run_answers(con)
+        run_answers(con, config=args.config, dim=args.dim, kind=args.index, probe=args.probe)
 
 
 if __name__ == "__main__":

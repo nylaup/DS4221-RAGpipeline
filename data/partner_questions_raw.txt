@@ -1,0 +1,10 @@
+Q1, How much water do you need for White Bean and Pumpkin Leaf Soup, White Bean and Pumpkin Leaf Soup
+Q2, What pan do you bake Apple Bundt Cake in, Apple Bundt Cake
+Q3, A recipe that requires you to make a reduction, Apple BBQ Sauce
+Q4, An appetizer recipe that requires caramelizing onions, Glazed Onion Canapes
+Q5, What seasons are good for obtaining salmon, Acorn Crusted Salmon
+Q6, How aged should the Parmesan cheese be for Fettuccine Alfredo, Alfredo Sauce
+Q7, A recipe that includes a ganache, 20-Ingredient Brownies
+Q8, How hot does the oven need to be for Chunky Cran Apple Bran Muffins, Chunky Cran Apple Bran Muffins
+Q9, How long do you fry tomatoes for Agidi Jollof, Agidi Jollof
+Q10, What recipe uses bourbon to deglaze a pan, Bourbon Apples

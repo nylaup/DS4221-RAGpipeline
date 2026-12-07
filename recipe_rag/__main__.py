@@ -52,7 +52,8 @@ def cmd_ask(a):
             SELECT c.chunk_id, d.title, c.section, d.url FROM chunks c JOIN documents d USING (doc_id)
             WHERE c.chunk_id IN (SELECT unnest(?::VARCHAR[]))""", [cites]).fetchall()
         for cid, title, section, url in sorted(rows, key=lambda x: cites.index(x[0])):
-            print(f"  [{cid}] {title} — {section or 'whole recipe'}  {url}")
+            n = next(i for i, c in enumerate(res["chunks"], 1) if c["chunk_id"] == cid)
+            print(f"  [{n}] {title} — {section or 'whole recipe'}  {url}  ({cid})")
     if res["filters"]:
         print("filters:", "; ".join(res["filters"]))
     print(f"({time.perf_counter() - t0:.1f}s total)", file=sys.stderr)

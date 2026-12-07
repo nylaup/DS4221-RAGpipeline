@@ -1,0 +1,45 @@
+q_id,q_type,team,question,reviewer_correct,has_valid_citation,cites_relevant,judge_correct,note
+nu-01,lookup,ours,How do you make Arroz con pollo?,0,1,1,0,Only says 'follow the procedure in [2]'; gives no steps.
+nu-02,lookup,ours,Does chicken salad need kale?,1,0,0,1,Correct: no chicken salad recipe uses kale.
+nu-03,procedure,ours,What oven temperature do you bake chocolate cake in?,1,1,1,1,"350°F / 180°C, matches the cited chocolate cakes."
+nu-04,procedure,ours,How many ingredients are in vegetable pie?,0,0,0,1,Wrong refusal: vegetable pie recipes exist but were not retrieved.
+nu-05,procedure,ours,Where is Ayran popular?,0.5,1,1,1,'Popular in Turkey' is right; 'also Iran and Armenia' misreads 'similar to the Iranian doogh and Armenian taan'.
+nu-06,ingredient,ours,I have an egg; how should I cook it?,1,1,1,0,"Hard-cooked eggs, from the cited recipe."
+nu-07,procedure,ours,How much sugar should I get for custard?,1,1,1,1,"¼–½ cup sugar, from the cited custard."
+nu-08,procedure,ours,How difficult is baked oatmeal?,0,0,0,1,Wrong refusal: Baked Oatmeal lists Difficulty 2/5 in its header.
+nu-09,ingredient,ours,What ingredients are commonly used with tilapia?,1,1,1,1,"Garlic, herbs, wine, butter: from the cited tilapia recipes."
+nu-10,procedure,ours,How long would it take to make Baozi?,1,1,1,0,"2 hours, from Mushroom Bao Buns (a labeled baozi recipe); the Baozi page itself is ~2h50."
+nu-11,procedure,ours,How do you prepare the ginger for traditional chai?,1,1,1,1,"Dry the ginger, then grind it: from the cited chai recipe."
+nu-12,lookup,ours,What do I need to make cooked mashed beans?,1,1,1,1,Ingredients of the cited mashed-beans recipe.
+nu-13,procedure,ours,What kind of beef is used for beef broth and stock?,1,1,1,1,"Beef shin, marrow bones, short ribs: from Beef Stock (it also lists the veal and chicken in that recipe)."
+nu-14,ingredient,ours,I have eggs and rice; what should I make?,1,1,1,1,Egg Rice.
+nu-15,procedure,ours,How much yogurt do you need for biryani?,1,1,1,1,Gives the amount per biryani recipe and says where it is not stated.
+nu-16,ingredient,ours,What is a Nigerian food with Taro?,1,1,1,1,"Boiled cocoyam (taro), Nigerian."
+nu-17,constrained,ours,Find me a recipe that serves 1,0,0,0,1,Wrong refusal: 108 recipes serve 1.
+nu-18,constrained,ours,I have to cook ground beef for my family of 4; what should I make?,0.5,0,0,1,"Says none found, then suggests a ground-beef recipe that is not for 4."
+nu-19,procedure,ours,How many apples should I peel for pie?,1,1,1,1,"1 lb apples, from Apple Pie I."
+nu-20,constrained,ours,Can I have some Brazilian recipes?,0,1,1,0,'You can have some Brazilian recipes [5]': names none.
+nu-21,lookup,ours,Can you make waffles vegetarian?,1,1,1,1,"Yes, the cited waffle recipe has no meat."
+nu-22,constrained,ours,Is there a salad recipe that I can leave overnight?,0,1,0,1,Offers a salad dressing and a salad that is not left overnight.
+prop-01,lookup,ours,How do I make Nigerian mashed taro?,1,1,1,1,"Ebiripo steps, from the cited procedure."
+prop-02,procedure,ours,What oven temperature does the corn soufflé use?,1,1,1,1,325°F.
+prop-03,ingredient,ours,What can I make with cassava flakes?,1,1,1,1,"Three cassava recipes (Funje uses cassava flour, close enough)."
+prop-04,constrained,ours,Show me soup under 30 minutes,1,1,1,1,"Vegetable Soup and Easy Wedding Soup, both under 30 minutes."
+pt-01,procedure,partner,How much water do you need for White Bean and Pumpkin Leaf Soup,1,1,1,1,Cover the beans by at least 2 inches of water.
+pt-02,procedure,partner,What pan do you bake Apple Bundt Cake in,1,1,1,1,A bundt pan.
+pt-03,procedure,partner,A recipe that requires you to make a reduction,0,1,0,1,The whole answer is '[4] [5]'.
+pt-04,constrained,partner,An appetizer recipe that requires caramelizing onions,0,1,0,1,"Lists onion marmalade (twice) and onion blooms; misses Glazed Onion Canapes, which was retrieved at rank 1."
+pt-05,lookup,partner,What seasons are good for obtaining salmon,1,1,1,1,"Sockeye June/July, Coho July–Nov, Chinook Aug/Sep."
+pt-06,ingredient,partner,How aged should the Parmesan cheese be for Fettuccine Alfredo,1,1,1,1,Aged 24 months.
+pt-07,ingredient,partner,A recipe that includes a ganache,1,1,1,1,"20-Ingredient Brownies, frosting section."
+pt-08,procedure,partner,How hot does the oven need to be for Chunky Cran Apple Bran Muffins,1,1,1,1,400°F (200°C).
+pt-09,procedure,partner,How long do you fry tomatoes for Agidi Jollof,1,0,0,1,Correct refusal: no Agidi Jollof in the corpus.
+pt-10,procedure,partner,What recipe uses bourbon to deglaze a pan,1,1,1,1,Bourbon Apples.
+wk-01,lookup,ours,Can I make mayonnaise with no eggs?,0,0,0,1,Says mayonnaise needs egg yolks; Mayonnaise (Vegan) exists but was not cited.
+wk-02,procedure,ours,How long should I let the bread dough rise?,1,1,1,1,Rise time varies by recipe; gives each one's time.
+wk-03,constrained,ours,What soup could I make in under 30 minutes?,0.5,0,0,1,"Says none found, then names Easy Wedding Soup, which qualifies."
+wk-04,ingredient,ours,I want something sweet for breakfast that has bananas.,1,1,0,1,Fried bananas on pancakes/waffles.
+wk-05,constrained,ours,What are some recipes that are no bake?,1,1,1,1,"No-Bake Cheesecake, No-Bake Chocolate Pie."
+wk-06,lookup,ours,What is in fried rice?,1,1,1,1,Ingredients from the cited fried rice.
+wk-07,constrained,ours,Vegan Thanksgiving dinner recipes.,1,0,0,1,Correct refusal: no vegan Thanksgiving recipe in the corpus.
+wk-08,lookup,ours,What is a recipe for Moroccan chickpea stew?,1,0,0,1,Correct refusal: no Moroccan chickpea stew in the corpus.

@@ -20,7 +20,7 @@ class _Handler(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         _Handler.seen.append((self.path, self.headers.get("Authorization"), body))
         reply = {"choices": [{"message": {"content":
-                 "Preheat to 325°F [Corny_Soufflé:1:section:2]. Also [made-up:id]."}}]}
+                 "Preheat to 325°F [1]. Not 165°F [2, 9]. Also [made-up:id] [Corny_Soufflé:1:section:2]."}}]}
         data = json.dumps(reply).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
@@ -45,9 +45,9 @@ def test_generate_and_citations(monkeypatch):
     path, auth, body = _Handler.seen[-1]
     assert path == "/v1/chat/completions" and auth == "Bearer k"
     assert body["model"] == "gemma-test" and body["messages"][0]["role"] == "system"
-    assert "[Corny_Soufflé:1:section:2]" in body["messages"][1]["content"]
-    # only ids that were in the prompt count as citations
-    assert g.parse_citations(ans, CHUNKS) == ["Corny_Soufflé:1:section:2"]
+    assert "[1] (recipe: Corny Soufflé)" in body["messages"][1]["content"]
+    # excerpt numbers map back to chunk ids; out-of-range numbers and unknown ids are dropped
+    assert g.parse_citations(ans, CHUNKS) == ["Corny_Soufflé:1:section:2", "Cajun_Burger:2:section:1"]
 
 
 def test_echo_mode(monkeypatch):
