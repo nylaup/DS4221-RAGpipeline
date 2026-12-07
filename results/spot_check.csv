@@ -1,17 +1,17 @@
 q_id,question,answer,judge_correct,judge_faithful,judge_cited,human_correct,human_faithful,human_cited,notes
-nu-21,Can you make waffles vegetarian?,"Yes, you can make waffles vegetarian. The recipe provided does not contain any meat, and the ingredients listed are vegetarian-friendly. [2]",1,0,1,,,,
-nu-10,How long would it take to make Baozi?,"The total time to make Baozi is 2 hours, as stated in [2].",0,0,0,,,,
+nu-21,Can you make waffles vegetarian?,"Yes, you can make waffles vegetarian. The recipe provided does not contain any meat, and the ingredients listed are vegetarian-friendly. [2]",1,0,1,1,1,1,Eggs and milk are vegetarian; cited recipe has no meat.
+nu-10,How long would it take to make Baozi?,"The total time to make Baozi is 2 hours, as stated in [2].",0,0,0,1,1,1,"2 h is right for Mushroom Bao Buns (a labeled baozi recipe), but the answer doesn't name it; the Baozi page itself is ~2h50."
 prop-04,Show me soup under 30 minutes,"Based on the recipe excerpts, I found the following soups that can be prepared under 30 minutes:
 
 * Vegetable Soup [2]
-* Easy Wedding Soup [3]",1,0,1,,,,
-nu-04,How many ingredients are in vegetable pie?,"I couldn't find the recipe for ""Vegetable Pie"" in the provided excerpts.",1,0,0,,,,
-nu-05,Where is Ayran popular?,"Ayran is popular in Turkey and also in other parts of the Middle East, including Iran and Armenia. [2] [2]",1,0,0,,,,
-pt-09,How long do you fry tomatoes for Agidi Jollof,I could not find the recipe for Agidi Jollof in the provided excerpts.,1,0,0,,,,
-nu-07,How much sugar should I get for custard?,"For custard, you can get ¼–½ cup (55–110 g / 1.9–3.9 oz) of white granulated sugar [2].",1,1,1,,,,
-prop-02,What oven temperature does the corn soufflé use?,The oven temperature for the Corny Soufflé is 325°F [1].,1,1,1,,,,
+* Easy Wedding Soup [3]",1,0,1,1,1,1,Both soups are under 30 min per their infoboxes.
+nu-04,How many ingredients are in vegetable pie?,"I couldn't find the recipe for ""Vegetable Pie"" in the provided excerpts.",1,0,0,0,1,NA,"Wrong refusal: faithful to the excerpts (no vegetable pie retrieved), but the corpus has 3."
+nu-05,Where is Ayran popular?,"Ayran is popular in Turkey and also in other parts of the Middle East, including Iran and Armenia. [2] [2]",1,0,0,1,1,1,Turkey/Middle East supported; Iran/Armenia mention accepted as faithful.
+pt-09,How long do you fry tomatoes for Agidi Jollof,I could not find the recipe for Agidi Jollof in the provided excerpts.,1,0,0,1,1,NA,Correct refusal: no Agidi Jollof in the corpus.
+nu-07,How much sugar should I get for custard?,"For custard, you can get ¼–½ cup (55–110 g / 1.9–3.9 oz) of white granulated sugar [2].",1,1,1,1,1,1,Matches Boiled Custard.
+prop-02,What oven temperature does the corn soufflé use?,The oven temperature for the Corny Soufflé is 325°F [1].,1,1,1,1,1,1,325°F matches Corny Soufflé.
 wk-05,What are some recipes that are no bake?,"According to the excerpts, the following recipes are no-bake:
 
 * No-Bake Cheesecake [2]
-* No-Bake Chocolate Pie [3]",1,0,1,,,,
-pt-07,A recipe that includes a ganache,"The recipe that includes a ganache is the 20-Ingredient Brownies, specifically in the Frosting section [1].",1,0,1,,,,
+* No-Bake Chocolate Pie [3]",1,0,1,1,1,1,Both are no-bake; the cited excerpts support it via the recipe title.
+pt-07,A recipe that includes a ganache,"The recipe that includes a ganache is the 20-Ingredient Brownies, specifically in the Frosting section [1].",1,0,1,1,1,1,Correct; the cited section is titled Frosting.
